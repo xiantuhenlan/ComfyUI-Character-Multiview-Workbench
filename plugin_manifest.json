@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "pluginId": "comfyui-character-multiview-workbench",
   "displayName": "ComfyUI-Character-Multiview-Workbench（闲兔角色多视图工作台）",
-  "version": "0.1.0",
-  "channel": "development"
+  "version": "0.1.1",
+  "channel": "stable",
+  "repository": "https://github.com/xiantuhenlan/ComfyUI-Character-Multiview-Workbench",
+  "updateManifestUrl": "https://raw.githubusercontent.com/xiantuhenlan/ComfyUI-Character-Multiview-Workbench/main/plugin_manifest.json"
 }

@@ -1,6 +1,6 @@
 import { app } from "../../scripts/app.js";
 import { PLUGIN_ID, settingsViews, normalizeSettings, makeLayout, createApplication, normalizePanelRect, snapPanelRect, findFreePanelRect, stripMultiviewBlocks } from "./character_multiview_core.js";
-import {createLibrary,restoreLayout} from './character_multiview_library.js';
+import {createLibrary,restoreLayout,newLayoutId} from './character_multiview_library.js';
 import {mannequinMarkup,whiteModelPNG,panelViewBox} from './character_multiview_whitemodel.js';
 
 const library=createLibrary({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
@@ -102,7 +102,7 @@ export function openCharacterMultiview(options={}) {
         q('[data-custom-cancel]').onclick=()=>{q('[data-custom-editor]').hidden=true;};
         q('[data-custom-confirm]').onclick=()=>{
             const label=q('[data-custom-name]').value.trim();if(!label){q('[data-error]').textContent='请填写自定义名称。';return;}
-            const id='custom_'+crypto.randomUUID();
+            const id='custom_'+newLayoutId();
             draft.customViews.push({id,label,group:'custom'});draft.partPrompts[id]='';
             setSelection([...draft.selected,id]);q('[data-custom-editor]').hidden=true;q('[data-custom-name]').value='';
         };
